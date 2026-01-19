@@ -1,0 +1,50 @@
+{
+  "scanner": {
+    "masscan_path": "masscan",
+    "rate": 5000,
+    "ports": [1080],
+    "timeout": 5,
+    "max_ips_per_part": 1000000
+  },
+  "asn": {
+    "list_file": "config/isp_asn_list.txt",
+    "progress_file": "config/asn_progress.json",
+    "cidr_cache_dir": "cache/cidr",
+    "cidr_api_url": "https://ipinfo.io/AS{asn}",
+    "split_large_cidr": true,
+    "cidr_split_prefix": 16
+  },
+  "validator": {
+    "check_url": "https://anonymity.zidy.eu.org/headers",
+    "timeout": 10,
+    "workers": 30,
+    "fast_mode": true,
+    "skip_anonymity": true
+  },
+  "output": {
+    "result_dir": "results",
+    "log_dir": "logs",
+    "temp_dir": "temp"
+  },
+  "performance": {
+    "low_memory_mode": true,
+    "memory_threshold_percent": 85
+  },
+  "scheduler": {
+    "random_delay": {
+      "enabled": true,
+      "between_scan_validate": {
+        "min_seconds": 3,
+        "max_seconds": 5
+      },
+      "between_parts": {
+        "min_seconds": 300,
+        "max_seconds": 480
+      },
+      "between_asns": {
+        "min_seconds": 1200,
+        "max_seconds": 1800
+      }
+    }
+  }
+}
